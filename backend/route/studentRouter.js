@@ -1,4 +1,4 @@
-import express from "express";
+import {Router }from "express";
 import {
     getStudents,
     addStudent,
@@ -18,7 +18,7 @@ import roleMiddleware from "../middleware/roleMiddleware.js";
 
 import {registerStudent} from "../controller/studentController.js";
 
-const router = express.Router();
+const router = Router();
 
 //router.get("/profile", authMiddleware, getProfile);
 
