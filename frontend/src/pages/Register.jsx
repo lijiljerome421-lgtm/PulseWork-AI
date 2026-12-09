@@ -1,7 +1,5 @@
 import {useState} from "react";
 import { registerStudent} from "../services/StudentApi";
-import { de } from "zod/locales";
-import { deepPartial } from "zod";
 function Register() {
     const [form,setForm]=useState({
         name:"",
@@ -10,6 +8,7 @@ function Register() {
         age:"",
         password:"",
     });
+    const [error,setError]=useState("");
 
     const handleChange=(e)=>{
         setForm({
@@ -20,11 +19,12 @@ function Register() {
 
     const handleSubmit=async(e)=>{
         e.preventDefault();
+        setError("");
         try{
             await registerStudent(form);
             alert("Student registered successfully");
         }catch(error){
-            alert("Failed to register student");
+            setError(error.response?.data?.message || error.message || "Failed to register student");
         }
     } 
     return(
@@ -36,6 +36,7 @@ function Register() {
                 <input name="department" placeholder="Department" onChange={handleChange} required/>
                 <input name="age" type="number" placeholder="Age" onChange={handleChange} required/>
                 <input name="password" type="password" placeholder="Password" onChange={handleChange} required/>
+                {error && <p role="alert">{error}</p>}
                 <button type="submit">Register</button>
             
             </form>
