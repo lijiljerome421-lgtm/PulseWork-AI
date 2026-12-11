@@ -2,14 +2,11 @@ import mongoose from "mongoose";
 
 // Connect to MongoDB test database
 export const connectTestDB = async () => {
-    const mongoURI = process.env.MONGO_URI;
-
-    if (!mongoURI) {
-        throw new Error("MONGO_URI is missing");
-    }
+    const mongoURI = process.env.TEST_MONGO_URI
+        || "mongodb://127.0.0.1:27017/pulsework_test";
 
     await mongoose.connect(mongoURI, {
-        serverSelectionTimeoutMS: 10000
+        serverSelectionTimeoutMS: 5000
     });
 
     console.log("Test database connected");

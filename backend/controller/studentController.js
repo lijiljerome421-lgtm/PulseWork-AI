@@ -144,7 +144,10 @@ export const addStudent = async (req, res) => {
       if(!student){
         return res.status(400).json({ message: "Failed to create student" });
       }else{
-        return res.status(201).json({ message: "Student created successfully" });
+        return res.status(201).json({
+          message: "Student created successfully",
+          student
+        });
       }
 
     }

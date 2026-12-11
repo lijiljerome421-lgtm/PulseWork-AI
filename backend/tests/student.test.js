@@ -39,7 +39,7 @@ describe("Student API Testing", () => {
     test("GET students", async () => {
 
         const response = await request(app)
-            .get("/api/students");
+            .get("/api/student");
 
         expect(response.statusCode).toBe(200);
     });
@@ -48,7 +48,7 @@ describe("Student API Testing", () => {
     test("POST student", async () => {
 
         const response = await request(app)
-            .post("/api/students")
+            .post("/api/student")
             .send(newStudent);
 
         expect(response.statusCode).toBe(201);
@@ -64,7 +64,7 @@ describe("Student API Testing", () => {
 
         // Create student first
         const createResponse = await request(app)
-            .post("/api/students")
+            .post("/api/student")
             .send(newStudent);
 
         expect(createResponse.statusCode).toBe(201);
@@ -86,7 +86,7 @@ describe("Student API Testing", () => {
 
         // Update student
         const response = await request(app)
-            .put(`/api/students/${studentId}`)
+            .put(`/api/student/${studentId}`)
             .send(updatedStudent);
 
         expect(response.statusCode).toBe(200);
@@ -97,7 +97,7 @@ describe("Student API Testing", () => {
 
         // Create student first
         const createResponse = await request(app)
-            .post("/api/students")
+            .post("/api/student")
             .send(newStudent);
 
         expect(createResponse.statusCode).toBe(201);
@@ -108,7 +108,7 @@ describe("Student API Testing", () => {
 
         // Delete student
         const response = await request(app)
-            .delete(`/api/students/${studentId}`);
+            .delete(`/api/student/${studentId}`);
 
         expect(response.statusCode).toBe(200);
     });
