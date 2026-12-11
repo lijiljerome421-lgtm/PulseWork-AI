@@ -2,10 +2,21 @@ import mongoose from "mongoose";
 
 //Connect to Test database
 export const connectTestDB=async()=>{
-    await mongoose.connect(
-        "mongodb://localhost:27017/Student_Management"
-    );
-    console.log("Test Database Connected")
+
+    const mongoURI=process.env.MONGO_URI;
+    if(!mongoURI){
+        throw new Error("Mongo_URI is missing")
+    }
+
+    await mongoose.connect(mongoURI,{
+        serverSelectionTimeoutMS:10000
+    });
+
+    // await mongoose.connect(
+    //     "mongodb://localhost:27017/Student_Management"
+    // );
+
+   console.log("Test Database Connected")
 };
 
 //Clear test data
