@@ -30,6 +30,6 @@ jobs:
       - name: Install frontend packages
         run: npm run build
         env:
-          VITE_API_URL=https://pulsework-ai-v0vn.onrender.com
-          VITE_SOCKET_URL=https://pulsework-ai-v0vn.onrender.com
+          VITE_API_URL: https://pulsework-ai-v0vn.onrender.com
+          VITE_SOCKET_URL: https://pulsework-ai-v0vn.onrender.com
 
